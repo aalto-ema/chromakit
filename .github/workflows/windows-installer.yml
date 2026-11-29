@@ -2,15 +2,6 @@ name: Windows installer
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/windows-installer.yml'
-      - 'packaging/windows/**'
-      - 'src/chromakit/**'
-      - 'examples/synthetic_uv.csv'
-      - 'pyproject.toml'
-      - 'LICENSE'
 
 permissions:
   contents: read
@@ -44,7 +35,7 @@ jobs:
             dist/windows-installer/build-info.txt
           if-no-files-found: error
           compression-level: 0
-          retention-days: 30
+          retention-days: 7
       - name: Upload installer test logs on failure
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
