@@ -19,8 +19,7 @@ the source commit and build environment.
 
 ## Build and validation
 
-The workflow runs on changes affecting the package on `main` and can be started
-manually from its Actions page. It freezes ChromaKit with
+Start the workflow manually from its Actions page and select the branch to build. It freezes ChromaKit with
 [PyInstaller](https://pyinstaller.org/en/stable/) and wraps the resulting directory
 with [Inno Setup](https://jrsoftware.org/isinfo.php). The Windows Server 2025 runner
 installs, launches and uninstalls the result; the installed smoke test exercises
@@ -40,5 +39,5 @@ python -m pip install . -r packaging/windows/requirements.txt
 Use `-InnoCompiler 'C:\path\to\ISCC.exe'` with the build script if the compiler
 is installed outside its default location. Outputs are in `dist/windows-installer`.
 Runtime notices and source references are installed under `ThirdParty`.
-Artifacts expire after 30 days. The workflow does not publish a GitHub Release
+Artifacts expire after 7 days. The workflow does not publish a GitHub Release
 or sign binaries.

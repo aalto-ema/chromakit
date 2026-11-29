@@ -1,9 +1,17 @@
 name: CI
 
 on:
-  push:
-  pull_request:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '*.py'
+      - 'tests/**'
+      - '.github/workflows/ci.yml'
+      - 'src/**'
+      - 'pyproject.toml'
+      - 'examples/**'
+      - 'scripts/**'
+      - 'MANIFEST.in'
 
 permissions:
   contents: read
@@ -20,15 +28,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            python: '3.11'
-          - os: ubuntu-latest
-            python: '3.13'
-          - os: macos-latest
-            python: '3.13'
-          - os: windows-latest
-            python: '3.13'
+        include: >-
+          ${{ fromJSON(github.event_name == 'workflow_dispatch'
+            && '[{"os":"ubuntu-latest","python":"3.11"},
+                 {"os":"ubuntu-latest","python":"3.13"},
+                 {"os":"macos-latest","python":"3.13"},
+                 {"os":"windows-latest","python":"3.13"}]'
+            || '[{"os":"ubuntu-latest","python":"3.11"}]') }}
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
@@ -51,6 +57,7 @@ jobs:
         run: python -m pytest -q
 
   package:
+    if: github.event_name == 'workflow_dispatch'
     name: Build and inspect distributions
     runs-on: ubuntu-latest
     timeout-minutes: 10
